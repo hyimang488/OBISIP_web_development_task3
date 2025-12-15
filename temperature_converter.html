@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* General Styles */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+    background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* App Card */
+.converter {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+.converter:hover { transform: translateY(-5px); }
+
+/* Header */
+.converter h2 {
+    color: #ff7f50;
+    font-size: 2em;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+input, select {
+    width: 80%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    text-align: center;
+}
+
+/* Button */
+button {
+    background: linear-gradient(45deg,#ff7f50,#ff5722);
+    color:white;
+    padding: 15px 35px;
+    border:none;
+    border-radius: 50px;
+    font-size:1em;
+    font-weight:600;
+    cursor:pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Result */
+.result {
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #ff5722;
+    font-weight: 600;
+    min-height: 30px;
+    transition: 0.3s;
+}
+
+/* Icons */
+select option:before {
+    content: "🌡 ";
+}
+</style>
+</head>
+<body>
+
+<div class="converter">
+    <h2>🌡 Temp Converter</h2>
+    <input type="number" id="tempInput" placeholder="Enter temperature">
+    <br>
+    <select id="fromUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+    </select>
+    <select id="toUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+    </select>
+    <br>
+    <button onclick="convertTemp()">Convert</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function convertTemp() {
+    let temp = parseFloat(document.getElementById('tempInput').value);
+    let from = document.getElementById('fromUnit').value;
+    let to = document.getElementById('toUnit').value;
+    let result;
+
+    if(isNaN(temp)) {
+        document.getElementById('result').innerText = '⚠ Enter a valid number';
+        return;
+    }
+
+    // Convert to Celsius first
+    let tempC;
+    if(from==='C') tempC=temp;
+    else if(from==='F') tempC=(temp-32)*5/9;
+    else if(from==='K') tempC=temp-273.15;
+
+    // Convert Celsius to target
+    if(to==='C') result=tempC.toFixed(2)+' °C';
+    else if(to==='F') result=(tempC*9/5+32).toFixed(2)+' °F';
+    else if(to==='K') result=(tempC+273.15).toFixed(2)+' K';
+
+    // Animate result
+    let resDiv = document.getElementById('result');
+    resDiv.style.opacity=0;
+    setTimeout(()=>{resDiv.innerText=result; resDiv.style.opacity=1;}, 200);
+}
+</script>
+
+</body>
+</html>
